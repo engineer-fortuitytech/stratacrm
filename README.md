@@ -75,11 +75,12 @@ The Bicep foundation provisions Container Apps, PostgreSQL Flexible Server on a 
 ```powershell
 azd auth login
 azd env new dev
+azd env set AZURE_RESOURCE_GROUP "<existing-resource-group-name>"
 azd env set POSTGRES_ADMIN_PASSWORD ([Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(36)))
 azd up
 ```
 
-Review [docs/deployment.md](docs/deployment.md) before deploying. Development defaults are intentionally cost-conscious and are not a production sizing recommendation.
+The resource group must already exist. Review [docs/deployment.md](docs/deployment.md) before deploying. Development defaults are intentionally cost-conscious and are not a production sizing recommendation.
 
 ## Guardrails
 

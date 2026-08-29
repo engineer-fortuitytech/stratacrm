@@ -19,17 +19,18 @@ The public entry points are the web app and Phase 1 API. Database traffic stays 
 ```powershell
 azd auth login
 azd env new dev
+azd env set AZURE_RESOURCE_GROUP '<existing-resource-group-name>'
 azd env set POSTGRES_ADMIN_PASSWORD '<generate a unique value; do not commit it>'
 azd up
 ```
 
-`infra/main.parameters.json` obtains values from the selected azd environment. The PostgreSQL password is a secure Bicep parameter and is written to Key Vault; it must not appear in command output or application settings as plain text.
+The resource group must exist before deployment. The deploying identity needs Contributor and Role Based Access Control Administrator on that group; resource providers must already be registered at subscription scope. Image deployment also requires AcrPush on the provisioned registry. `infra/main.parameters.json` obtains values from the selected azd environment. The PostgreSQL password is a secure Bicep parameter and is written to Key Vault; it must not appear in command output or application settings as plain text.
 
 Use separate subscriptions or resource groups and separate Key Vaults for development, test, and production. Never promote a database or secrets between environments. Deploy immutable image digests, not mutable tags, for controlled environments.
 
 ## Deployment order
 
-1. Validate/lint Bicep and run `az deployment sub what-if` in the target subscription.
+1. Validate/lint Bicep and run `az deployment group what-if` against the target resource group.
 2. Provision shared resources and role assignments.
 3. Build, scan, sign, and push API/worker/web images.
 4. Apply database migrations as a one-off, identity-scoped job with backup/rollback evidence.

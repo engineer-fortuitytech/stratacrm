@@ -1,4 +1,4 @@
-targetScope = 'subscription'
+targetScope = 'resourceGroup'
 
 @description('Short azd environment name, such as dev or test.')
 @minLength(2)
@@ -22,17 +22,8 @@ param tags object = {
   managedBy: 'azd-bicep'
 }
 
-var resourceGroupName = 'rg-strata-${environmentName}'
-
-resource resourceGroup 'Microsoft.Resources/resourceGroups@2024-03-01' = {
-  name: resourceGroupName
-  location: location
-  tags: tags
-}
-
 module platform './platform.bicep' = {
   name: 'strata-platform-${environmentName}'
-  scope: resourceGroup
   params: {
     environmentName: environmentName
     location: location
@@ -43,7 +34,7 @@ module platform './platform.bicep' = {
 }
 
 output AZURE_LOCATION string = location
-output AZURE_RESOURCE_GROUP string = resourceGroup.name
+output AZURE_RESOURCE_GROUP string = resourceGroup().name
 output AZURE_CONTAINER_REGISTRY_ENDPOINT string = platform.outputs.containerRegistryEndpoint
 output SERVICE_API_RESOURCE_NAME string = platform.outputs.apiResourceName
 output SERVICE_API_URI string = platform.outputs.apiUri

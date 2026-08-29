@@ -1,4 +1,5 @@
 name: strata-crm
+resourceGroup: ${AZURE_RESOURCE_GROUP}
 metadata:
   template: strata-crm@0.1.0
 infra:
