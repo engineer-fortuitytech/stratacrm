@@ -25,6 +25,9 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: src/frontend/package-lock.json
+      - name: Restore frontend contract tooling
+        working-directory: src/frontend
+        run: npm ci
       - name: Lint OpenAPI and check generated client
         shell: pwsh
         run: ./scripts/Test-OpenApi.ps1 -CheckGeneratedClient
