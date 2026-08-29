@@ -1,0 +1,141 @@
+openapi: 3.1.0
+info:
+  title: Strata CRM API
+  version: 1.0.0-phase.1
+  description: >-
+    Canonical contract for the Phase 1 walking skeleton. Customer operations will be
+    added contract-first in the next vertical slice.
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: /
+    description: Same origin as the requesting client; deployment tooling supplies the environment host.
+tags:
+  - name: System
+    description: Authenticated API metadata.
+  - name: Health
+    description: Minimal platform health probes; responses contain no credentials or customer data.
+paths:
+  /api/v1/system/info:
+    get:
+      operationId: getSystemInfoV1
+      summary: Return API runtime metadata
+      tags: [System]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Runtime metadata for the active API revision.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemInfoResponse'
+              examples:
+                development:
+                  value:
+                    name: Strata CRM API
+                    apiVersion: v1
+                    environment: Development
+                    utcNow: '2026-08-29T14:30:00Z'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated principal lacks CRM read permission.
+  /health/live:
+    get:
+      operationId: getLiveness
+      summary: Report whether the API process is alive
+      tags: [Health]
+      security: []
+      responses:
+        '200':
+          description: The process is alive. No external dependency is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        '429':
+          description: A platform rate limit rejected the probe.
+  /health/ready:
+    get:
+      operationId: getReadiness
+      summary: Report whether the API can serve dependent operations
+      tags: [Health]
+      security: []
+      responses:
+        '200':
+          description: Required dependencies are healthy.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        '503':
+          description: At least one required dependency is unhealthy or degraded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        '429':
+          description: A platform rate limit rejected the probe.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Microsoft Entra ID access token outside local Development mode.
+  schemas:
+    SystemInfoResponse:
+      type: object
+      additionalProperties: false
+      required: [name, apiVersion, environment, utcNow]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: Strata CRM API
+        apiVersion:
+          type: string
+          minLength: 1
+          example: v1
+        environment:
+          type: string
+          minLength: 1
+          example: Development
+        utcNow:
+          type: string
+          format: date-time
+    HealthReport:
+      type: object
+      additionalProperties: false
+      required: [status, duration, checks]
+      properties:
+        status:
+          type: string
+          enum: [Healthy, Degraded, Unhealthy]
+        duration:
+          type: string
+          description: Total check duration serialized as a .NET TimeSpan.
+          example: '00:00:00.0042150'
+        checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/HealthCheck'
+    HealthCheck:
+      type: object
+      additionalProperties: false
+      required: [name, status, description, duration]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        status:
+          type: string
+          enum: [Healthy, Degraded, Unhealthy]
+        description:
+          type: [string, 'null']
+        duration:
+          type: string
+          description: Check duration serialized as a .NET TimeSpan.
+          example: '00:00:00.0031024'

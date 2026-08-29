@@ -1,0 +1,28 @@
+name: strata-crm
+metadata:
+  template: strata-crm@0.1.0
+infra:
+  provider: bicep
+  path: infra
+services:
+  api:
+    project: ./src/backend/StrataCrm.Api
+    host: containerapp
+    language: dotnet
+    docker:
+      path: Dockerfile
+      context: ../../..
+  worker:
+    project: ./src/backend/StrataCrm.Worker
+    host: containerapp
+    language: dotnet
+    docker:
+      path: Dockerfile
+      context: ../../..
+  web:
+    project: ./src/frontend
+    host: containerapp
+    language: js
+    docker:
+      path: Dockerfile
+      context: ../..
