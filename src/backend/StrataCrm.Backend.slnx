@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="StrataCrm.Api/StrataCrm.Api.csproj" />
+  <Project Path="StrataCrm.Application/StrataCrm.Application.csproj" />
+  <Project Path="StrataCrm.Contracts/StrataCrm.Contracts.csproj" />
+  <Project Path="StrataCrm.Domain/StrataCrm.Domain.csproj" />
+  <Project Path="StrataCrm.Infrastructure/StrataCrm.Infrastructure.csproj" />
+  <Project Path="StrataCrm.Worker/StrataCrm.Worker.csproj" />
+  <Project Path="../../tests/backend/StrataCrm.UnitTests/StrataCrm.UnitTests.csproj" />
+</Solution>

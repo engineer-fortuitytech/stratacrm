@@ -1,0 +1,61 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="app-header">
+  <a class="brand" routerLink="/" aria-label="Strata CRM home" (click)="closeMenu()">
+    <span class="brand-mark" aria-hidden="true">S</span>
+    <span>Strata CRM</span>
+  </a>
+
+  <button
+    class="menu-button"
+    type="button"
+    aria-label="Toggle primary navigation"
+    aria-controls="primary-navigation"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="menuOpen.update(open => !open)"
+  >
+    <span aria-hidden="true">☰</span>
+  </button>
+
+  <nav id="primary-navigation" aria-label="Primary" [class.is-open]="menuOpen()">
+    <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" (click)="closeMenu()">Overview</a>
+    <a routerLink="/customers" routerLinkActive="active" (click)="closeMenu()">Customers</a>
+    <a routerLink="/documents" routerLinkActive="active" (click)="closeMenu()">Documents</a>
+    <a routerLink="/workflows" routerLinkActive="active" (click)="closeMenu()">Workflows</a>
+    <a routerLink="/templates" routerLinkActive="active" (click)="closeMenu()">Templates</a>
+    <a routerLink="/status" routerLinkActive="active" (click)="closeMenu()">System status</a>
+  </nav>
+
+  <div class="session" aria-live="polite">
+    @switch (auth.state().status) {
+      @case ('initializing') { <span>Checking session…</span> }
+      @case ('authenticated') {
+        <span class="avatar" aria-hidden="true">{{ auth.initials() }}</span>
+        <span class="session-name">{{ auth.displayName() }}</span>
+        <button type="button" class="text-button" (click)="auth.signOut()">Sign out</button>
+      }
+      @case ('error') { <a routerLink="/sign-in">Retry sign in</a> }
+      @default { <a class="sign-in" routerLink="/sign-in">Sign in</a> }
+    }
+  </div>
+</header>
+
+@if (errors.latest(); as error) {
+  <div class="error-banner" role="alert">
+    <div>
+      <strong>Something went wrong.</strong>
+      <span>{{ error.message }}</span>
+      @if (error.correlationId) { <small>Reference: {{ error.correlationId }}</small> }
+    </div>
+    <button type="button" aria-label="Dismiss error" (click)="errors.clear()">×</button>
+  </div>
+}
+
+<main id="main-content" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer>
+  <span>Strata CRM</span>
+  <a routerLink="/status">Service health</a>
+</footer>

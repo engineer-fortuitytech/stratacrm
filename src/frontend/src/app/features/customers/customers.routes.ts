@@ -1,0 +1,2 @@
+import { Routes } from '@angular/router';
+export const CUSTOMER_ROUTES: Routes = [{ path: '', title: 'Customers | Strata CRM', data: { feature: 'Customers', description: 'Manage business profiles, contacts, addresses, and typed custom fields.', next: 'Customer workspace' }, loadComponent: () => import('../../shared/feature-placeholder/feature-placeholder.component').then(m => m.FeaturePlaceholderComponent) }];

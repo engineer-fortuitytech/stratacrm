@@ -1,0 +1,2 @@
+import { Routes } from '@angular/router';
+export const TEMPLATE_ROUTES: Routes = [{ path: '', title: 'Email templates | Strata CRM', data: { feature: 'Email templates', description: 'Create reusable HTML messages for customer communications.', next: 'Template editor' }, loadComponent: () => import('../../shared/feature-placeholder/feature-placeholder.component').then(m => m.FeaturePlaceholderComponent) }];

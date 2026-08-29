@@ -1,0 +1,42 @@
+name: strata-crm
+
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: stratacrm
+      POSTGRES_USER: strata
+      POSTGRES_PASSWORD: ${STRATA_POSTGRES_PASSWORD:?Set STRATA_POSTGRES_PASSWORD in the current shell}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - strata-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strata -d stratacrm"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    command: azurite-blob --blobHost 0.0.0.0 --location /data --debug /data/debug.log
+    ports:
+      - "127.0.0.1:10000:10000"
+    volumes:
+      - strata-azurite:/data
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "10000"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  strata-postgres:
+  strata-azurite:

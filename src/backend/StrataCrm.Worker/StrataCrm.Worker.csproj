@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <AssemblyName>StrataCrm.Worker</AssemblyName>
+    <RootNamespace>StrataCrm.Worker</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../StrataCrm.Application/StrataCrm.Application.csproj" />
+    <ProjectReference Include="../StrataCrm.Infrastructure/StrataCrm.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
